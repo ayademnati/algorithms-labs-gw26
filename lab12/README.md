@@ -84,13 +84,12 @@ candidate. Use values available in that round.
 
 | Round | Entry | Old value | Candidate | New value |
 |---|---|---|---|---|
-| `B` | `A -> C` | 7 | TODO | TODO |
-| `C` | `A -> D` | infinity | TODO | TODO |
-| `C` | `B -> D` | infinity | TODO | TODO |
+| `B` | `A -> C` | 7 | 3 + 2 | 5 |
+| `C` | `A -> D` | infinity | 5 + 1 | 6 |
+| `C` | `B -> D` | infinity | 2 + 1 | 3 |
 
 Give a shortest path from `A` to `D` and its length. 
-
-[**TODO**]
+A -> B -> C -> D
 
 ### 1.2 Implementation and analysis
 
@@ -105,7 +104,9 @@ negative cycle exists. An empty matrix returns `[]`.
 **TODO 1.3:** Derive the time and auxiliary space bounds from the loops
 and copied matrix. Explain why a route found through `B` can be reused
 in the later `C` round. 
-
+time: O(V^3)
+auxiliary space: O(V^2)
+Because in the C round we are trying to get from A -> D, you have to pass through C to get to D in any case, and the shortest path from A -> C is 5 which was found in the B round.
 
 
 ---
@@ -158,11 +159,12 @@ Use `a = "cat"` and `b = "cut"`. The first two rows are provided.
 |---|---|---|---|---|
 | Empty | 0 | 1 | 2 | 3 |
 | c | 1 | 0 | 1 | 2 |
-| ca | 2 | TODO | TODO | TODO |
-| cat | 3 | TODO | TODO | TODO |
+| ca | 2 | 1 | 1 | 2 |
+| cat | 3 | 2 | 2 | 1 |
 
 **TODO 2.1:** Fill the six cells. For `dp[2][2]`, show all three candidate
 costs and identify the operation that produces the minimum. 
+
 
 ### 2.2 Implementation and analysis
 
@@ -172,6 +174,10 @@ Empty strings are valid inputs. Character comparisons are case-sensitive.
 **TODO 2.3:** Derive time and space bounds for lengths `m` and `n`.
 Explain why transforming an empty string into a nonempty string requires
 a nonzero base-case value.
+time: O(m * n)
+space: O(m * n)
+Because in such case you are transforming the string via inserts of the other string which has to be non empty.
+
 
 ---
 
