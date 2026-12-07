@@ -21,8 +21,8 @@ another? In each problem, the table stores answers that later updates reuse.
 | `dynamic_programming.py` | Two implementation TODOs |
 | `lab_checks.py` | Provided checks |
 
-- [ ] Trace and implement Floyd–Warshall.
-- [ ] Trace and implement edit distance.
+- [x] Trace and implement Floyd–Warshall.
+- [x] Trace and implement edit distance.
 
 ---
 
